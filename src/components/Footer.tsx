@@ -7,7 +7,7 @@ export default function Footer() {
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 32 }}>
         <div>
           <Link href="/">
-            <Image src="/logo.png" alt="robotika24" width={180} height={36} style={{ height: 40, width: 'auto', marginBottom: 12 }} />
+            <Image src="/logo-dark.png" alt="robotika24" width={180} height={36} style={{ height: 40, width: 'auto', marginBottom: 12 }} />
           </Link>
           <p style={{ fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.6 }}>Slovenský spravodajský portál<br/>o robotike a technológiách.</p>
         </div>

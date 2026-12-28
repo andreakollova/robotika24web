@@ -92,6 +92,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </figure>
             );
             if (line.startsWith('- ')) return <p key={i} style={{ paddingLeft: 16, marginBottom: 4 }}><span style={{ color: '#fe522d', marginRight: 8 }}>-</span>{renderBold(line.replace('- ', ''))}</p>;
+            // Glossary table row: "Term    Explanation" (tab separated)
+            if (line.includes('\t') && !line.startsWith('#')) {
+              const [term, explanation] = line.split('\t').map(s => s.trim());
+              if (term && explanation && term !== 'Pojem' && term !== 'Term') {
+                return (
+                  <div key={i} style={{ display: 'flex', gap: 16, padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
+                    <span style={{ fontWeight: 700, color: '#fe522d', fontSize: 13, minWidth: 140, flexShrink: 0 }}>{term}</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{explanation}</span>
+                  </div>
+                );
+              }
+              if (term === 'Pojem' || term === 'Term') return null; // Skip header row
+            }
             if (line.trim()) return <p key={i} style={{ marginBottom: 16 }}>{renderBold(line)}</p>;
             return null;
           })}
