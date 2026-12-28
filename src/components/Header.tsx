@@ -38,7 +38,7 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="hidden md:flex" style={{ alignItems: 'center', gap: 4 }}>
           {nav.map(n => (
-            <Link key={n.href} href={n.href} style={{ padding: '8px 14px', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--text-primary)' }} className="hover:text-[#cb1e26] transition-colors">
+            <Link key={n.href} href={n.href} style={{ padding: '8px 14px', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--text-primary)' }} className="hover:text-[#fe522d] transition-colors">
               {n.name}
             </Link>
           ))}

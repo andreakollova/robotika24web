@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: 12 }}>Kategorie</p>
             {['humanoidy', 'vyskum', 'technologie', 'priemysel'].map(s => (
-              <Link key={s} href={`/kategoria/${s}`} style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', padding: '4px 0' }} className="hover:text-[#cb1e26]">
+              <Link key={s} href={`/kategoria/${s}`} style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', padding: '4px 0' }} className="hover:text-[#fe522d]">
                 {s.charAt(0).toUpperCase() + s.slice(1)}
               </Link>
             ))}

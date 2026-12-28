@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <div style={{ maxWidth: 800, margin: '0 auto', padding: '24px 20px 80px' }}>
       {cat && (
-        <Link href={`/kategoria/${article.categories?.slug}`} style={{ display: 'inline-block', background: '#cb1e26', color: '#fff', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 4, marginBottom: 16, textTransform: 'uppercase' }}>
+        <Link href={`/kategoria/${article.categories?.slug}`} style={{ display: 'inline-block', background: '#fe522d', color: '#fff', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 4, marginBottom: 16, textTransform: 'uppercase' }}>
           {cat}
         </Link>
       )}
@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
 
       {article.excerpt && (
-        <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 24, fontWeight: 500, borderLeft: '3px solid #cb1e26', paddingLeft: 16 }}>
+        <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 24, fontWeight: 500, borderLeft: '3px solid #fe522d', paddingLeft: 16 }}>
           {renderBold(article.excerpt)}
         </p>
       )}
@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 {img[1] && <figcaption style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}>{img[1]}</figcaption>}
               </figure>
             );
-            if (line.startsWith('- ')) return <p key={i} style={{ paddingLeft: 16, marginBottom: 4 }}><span style={{ color: '#cb1e26', marginRight: 8 }}>-</span>{renderBold(line.replace('- ', ''))}</p>;
+            if (line.startsWith('- ')) return <p key={i} style={{ paddingLeft: 16, marginBottom: 4 }}><span style={{ color: '#fe522d', marginRight: 8 }}>-</span>{renderBold(line.replace('- ', ''))}</p>;
             if (line.trim()) return <p key={i} style={{ marginBottom: 16 }}>{renderBold(line)}</p>;
             return null;
           })}
@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Related articles */}
       {related && related.length > 0 && (
         <section style={{ marginTop: 48 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #cb1e26', paddingBottom: 8, marginBottom: 20 }}>Dalsie clanky</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #fe522d', paddingBottom: 8, marginBottom: 20 }}>Dalsie clanky</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }} className="max-sm:grid-cols-1">
             {(related as unknown as Article[]).map(r => (
               <Link key={r.id} href={`/clanok/${r.slug}`} className="group" style={{ display: 'flex', gap: 12 }}>
@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     <Image src={r.image_url} alt={r.title} fill sizes="100px" style={{ objectFit: 'cover' }} />
                   </div>
                 )}
-                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#cb1e26] transition-colors line-clamp-3">{r.title}</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-3">{r.title}</h3>
               </Link>
             ))}
           </div>

@@ -41,7 +41,7 @@ export default async function Home() {
       {/* Main grid + sidebar */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32 }} className="lg:grid-cols-[1fr_320px]">
         <div>
-          <div style={{ borderBottom: '2px solid #cb1e26', marginBottom: 24 }}>
+          <div style={{ borderBottom: '2px solid #fe522d', marginBottom: 24 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, paddingBottom: 8 }}>Najnovsie spravy</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 28 }} className="sm:grid-cols-2">
@@ -57,10 +57,10 @@ export default async function Home() {
             </div>
             {popular.map((a, i) => (
               <Link key={a.id} href={`/clanok/${a.slug}`} style={{ display: 'flex', gap: 12, padding: '12px 16px', borderBottom: i < popular.length - 1 ? '1px solid var(--border)' : 'none', alignItems: 'flex-start' }} className="group">
-                <span style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid var(--border)', fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className="group-hover:border-[#cb1e26] group-hover:text-[#cb1e26] transition-colors">
+                <span style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid var(--border)', fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className="group-hover:border-[#fe522d] group-hover:text-[#fe522d] transition-colors">
                   {i + 1}
                 </span>
-                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#cb1e26] transition-colors line-clamp-3">
+                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-3">
                   {a.title}
                 </h3>
               </Link>

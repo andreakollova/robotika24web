@@ -14,7 +14,7 @@ export default function KontaktPage() {
       </p>
       <ContactForm />
       <div style={{ marginTop: 40, color: 'var(--text-tertiary)', fontSize: 14 }}>
-        <p>E-mail: <a href="mailto:studio@drixton.com" style={{ color: '#cb1e26' }}>studio@drixton.com</a></p>
+        <p>E-mail: <a href="mailto:studio@drixton.com" style={{ color: '#fe522d' }}>studio@drixton.com</a></p>
       </div>
     </div>
   );

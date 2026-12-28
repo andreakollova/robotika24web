@@ -27,7 +27,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px 80px' }}>
-      <div style={{ borderBottom: '2px solid #cb1e26', marginBottom: 24 }}>
+      <div style={{ borderBottom: '2px solid #fe522d', marginBottom: 24 }}>
         <h1 style={{ fontSize: 24, fontWeight: 700, paddingBottom: 8 }}>{name}</h1>
       </div>
       {articles.length === 0 ? (
