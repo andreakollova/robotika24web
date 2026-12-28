@@ -10,7 +10,7 @@ export default function KontaktPage() {
     <div style={{ maxWidth: 600, margin: '0 auto', padding: '32px 20px 80px' }}>
       <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>Kontakt</h1>
       <p style={{ fontSize: 15, color: 'var(--text-tertiary)', marginBottom: 32 }}>
-        Mate tip na clanok, otazku alebo zaujem o spolupracu? Napisite nam.
+        Máte tip na článok, otázku alebo záujem o spoluprácu? Napíšte nám.
       </p>
       <ContactForm />
       <div style={{ marginTop: 40, color: 'var(--text-tertiary)', fontSize: 14 }}>

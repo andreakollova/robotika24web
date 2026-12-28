@@ -15,7 +15,7 @@ async function getArticle(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = await getArticle(slug);
-  if (!a) return { title: 'Clanok nenajdeny' };
+  if (!a) return { title: 'Článok nenájdený' };
   return {
     title: a.title,
     description: a.excerpt?.replace(/\*\*/g, '') || '',
@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Related articles */}
       {related && related.length > 0 && (
         <section style={{ marginTop: 48 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #fe522d', paddingBottom: 8, marginBottom: 20 }}>Dalsie clanky</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #fe522d', paddingBottom: 8, marginBottom: 20 }}>Ďalšie články</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }} className="max-sm:grid-cols-1">
             {(related as unknown as Article[]).map(r => (
               <Link key={r.id} href={`/clanok/${r.slug}`} className="group" style={{ display: 'flex', gap: 12 }}>

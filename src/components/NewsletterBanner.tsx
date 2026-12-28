@@ -27,12 +27,12 @@ export default function NewsletterBanner() {
     <section style={{ background: '#0c1a26', padding: '48px 20px', marginTop: 32 }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
         <div style={{ flex: 1, minWidth: 260 }}>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#fff', margin: 0 }}>Nepremeskajte ziadnu novinku</h2>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.6)', marginTop: 8 }}>Dostanete najzaujimavejsie spravy o robotike priamo do schranky.</p>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#fff', margin: 0 }}>Nepremeškajte žiadnu novinku</h2>
+          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.6)', marginTop: 8 }}>Dostanete najzaujímavejšie správy o robotike priamo do schránky.</p>
         </div>
         <div>
           {status === 'success' ? (
-            <p style={{ color: '#22c55e', fontWeight: 600 }}>Dakujeme! Ste prihlaseny na odber.</p>
+            <p style={{ color: '#22c55e', fontWeight: 600 }}>Ďakujeme! Ste prihlásený na odber.</p>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', gap: 10 }}>
               <input

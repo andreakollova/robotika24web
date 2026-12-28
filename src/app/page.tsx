@@ -42,7 +42,7 @@ export default async function Home() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32 }} className="lg:grid-cols-[1fr_320px]">
         <div>
           <div style={{ borderBottom: '2px solid #fe522d', marginBottom: 24 }}>
-            <h2 style={{ fontSize: 18, fontWeight: 700, paddingBottom: 8 }}>Najnovsie spravy</h2>
+            <h2 style={{ fontSize: 18, fontWeight: 700, paddingBottom: 8 }}>Najnovšie správy</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 28 }} className="sm:grid-cols-2">
             {grid.map(a => <ArticleCard key={a.id} article={a} />)}
@@ -53,7 +53,7 @@ export default async function Home() {
         <aside>
           <div style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
             <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border)', fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>
-              Najcitanejsie
+              Najčítanejšie
             </div>
             {popular.map((a, i) => (
               <Link key={a.id} href={`/clanok/${a.slug}`} style={{ display: 'flex', gap: 12, padding: '12px 16px', borderBottom: i < popular.length - 1 ? '1px solid var(--border)' : 'none', alignItems: 'flex-start' }} className="group">

@@ -5,10 +5,10 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: 'robotika24.sk - Spravy zo sveta robotiky',
+    default: 'robotika24.sk - Správy zo sveta robotiky',
     template: '%s | robotika24.sk',
   },
-  description: 'Denne prinasame najnovsie spravy o robotike, humanoidnych robotoch, priemyselnej automatizacii a umelej inteligencii.',
+  description: 'Denne prinášame najnovšie správy o robotike, humanoidných robotoch, priemyselnej automatizácii a umelej inteligencii.',
   metadataBase: new URL('https://robotika24.sk'),
   openGraph: {
     type: 'website',

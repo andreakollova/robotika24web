@@ -19,7 +19,7 @@ export default function ContactForm() {
     e.preventDefault();
     if (parseInt(captchaAnswer) !== captchaQ.a + captchaQ.b) {
       setStatus('error');
-      setFeedback('Nespravna odpoved na overenie.');
+      setFeedback('Nesprávna odpoveď na overenie.');
       return;
     }
     setStatus('loading');
@@ -41,7 +41,7 @@ export default function ContactForm() {
 
   return (
     <div style={{ marginTop: 40, paddingTop: 32, borderTop: '2px solid #fe522d' }}>
-      <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 16 }}>Napisite nam</h3>
+      <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 16 }}>Napíšte nám</h3>
       {status === 'success' ? (
         <p style={{ color: '#22c55e', fontSize: 14 }}>{feedback}</p>
       ) : (
