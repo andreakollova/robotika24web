@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import type { Article } from '@/lib/supabase';
 import ArticleCard from '@/components/ArticleCard';
+import NewsletterBanner from '@/components/NewsletterBanner';
 import Link from 'next/link';
 
 export const revalidate = 300;
@@ -67,6 +68,8 @@ export default async function Home() {
           </div>
         </aside>
       </div>
+
+      <NewsletterBanner />
     </div>
   );
 }

@@ -10,6 +10,7 @@ const nav = [
   { name: 'Vyskum', href: '/kategoria/vyskum' },
   { name: 'Technologie', href: '/kategoria/technologie' },
   { name: 'Priemysel', href: '/kategoria/priemysel' },
+  { name: 'Kontakt', href: '/kontakt' },
 ];
 
 export default function Header() {
