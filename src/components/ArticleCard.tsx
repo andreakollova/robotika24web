@@ -18,7 +18,7 @@ export default function ArticleCard({ article, hero = false, priority = false }:
   if (hero) {
     return (
       <Link href={`/clanok/${article.slug}`} className="group block relative">
-        <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', background: 'var(--bg-tertiary)', paddingBottom: '56%' }}>
+        <div style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', background: 'var(--bg-tertiary)', paddingBottom: '56%' }}>
           {article.image_url && (
             <Image src={article.image_url} alt={article.title} fill sizes="(max-width:768px) 100vw, 50vw" priority={priority} style={{ objectFit: 'cover' }} className="group-hover:scale-105 transition-transform duration-500" />
           )}
@@ -35,7 +35,7 @@ export default function ArticleCard({ article, hero = false, priority = false }:
 
   return (
     <Link href={`/clanok/${article.slug}`} className="group block">
-      <div style={{ borderRadius: 10, overflow: 'hidden', background: 'var(--bg-tertiary)', position: 'relative', paddingBottom: '56%', marginBottom: 12 }}>
+      <div style={{ borderRadius: 6, overflow: 'hidden', background: 'var(--bg-tertiary)', position: 'relative', paddingBottom: '56%', marginBottom: 12 }}>
         {article.image_url && (
           <Image src={article.image_url} alt={article.title} fill sizes="(max-width:640px) 100vw, 50vw" style={{ objectFit: 'cover' }} className="group-hover:scale-105 transition-transform duration-500" />
         )}

@@ -54,15 +54,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </p>
 
       {article.image_url && (
-        <div style={{ borderRadius: 12, overflow: 'hidden', marginBottom: 8, position: 'relative', aspectRatio: '16/9' }}>
+        <div style={{ borderRadius: 6, overflow: 'hidden', marginBottom: 8, position: 'relative', aspectRatio: '16/9' }}>
           <Image src={article.image_url} alt={article.title} fill sizes="800px" style={{ objectFit: 'cover' }} priority />
         </div>
       )}
-      {article.source_name && (
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 24 }}>
-          Foto: {article.source_name}
-        </p>
-      )}
+      <p style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 24 }}>
+        Ilustračná fotografia: Robotika24
+      </p>
 
       {article.excerpt && (
         <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 24, fontWeight: 500, borderLeft: '3px solid #fe522d', paddingLeft: 16 }}>
@@ -73,11 +71,23 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {article.content && (
         <div style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.8 }}>
           {article.content.split('\n').map((line, i) => {
-            if (line.startsWith('## ')) return <h2 key={i} style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', marginTop: 32, marginBottom: 12 }}>{line.replace('## ', '')}</h2>;
+            if (line.startsWith('## ')) {
+              const heading = line.replace('## ', '');
+              const isOpinion = heading.toLowerCase().includes('autorský pohľad') || heading.toLowerCase().includes('autorsky pohlad');
+              if (isOpinion) {
+                return (
+                  <div key={i} style={{ marginTop: 40, marginBottom: 16, padding: '20px 24px', background: 'var(--bg-tertiary)', borderLeft: '4px solid #fe522d', borderRadius: 6 }}>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: '#fe522d', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Autorský pohľad</span>
+                    <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginTop: 6 }}>{heading.replace(/Autorský pohľad:\s*/i, '').replace(/Autorsky pohlad:\s*/i, '') || heading}</h2>
+                  </div>
+                );
+              }
+              return <h2 key={i} style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', marginTop: 32, marginBottom: 12 }}>{heading}</h2>;
+            }
             const img = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
             if (img) return (
               <figure key={i} style={{ margin: '24px 0' }}>
-                <img src={img[2]} alt={img[1]} style={{ width: '100%', borderRadius: 10, background: 'var(--bg-secondary)', padding: 16, maxHeight: 400, objectFit: 'contain' }} />
+                <img src={img[2]} alt={img[1]} style={{ width: '100%', borderRadius: 6, background: 'var(--bg-secondary)', padding: 16, maxHeight: 400, objectFit: 'contain' }} />
                 {img[1] && <figcaption style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}>{img[1]}</figcaption>}
               </figure>
             );
@@ -89,7 +99,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
 
       {article.source_url && (
-        <div style={{ marginTop: 32, padding: 16, background: 'var(--bg-tertiary)', borderRadius: 10, fontSize: 12, color: 'var(--text-muted)' }}>
+        <div style={{ marginTop: 32, padding: 16, background: 'var(--bg-tertiary)', borderRadius: 6, fontSize: 12, color: 'var(--text-muted)' }}>
           Zdroj: <a href={article.source_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-tertiary)', textDecoration: 'underline' }}>{article.source_name}</a>
           {article.original_author && ` - ${article.original_author}`}
           {' | '}Spracovanie: {article.author}, robotika24
