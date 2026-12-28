@@ -108,8 +108,8 @@ export default async function Home() {
               Najčítanejšie
             </div>
             {popular.map((a, i) => (
-              <Link key={a.id} href={`/clanok/${a.slug}`} style={{ display: 'flex', gap: 12, padding: '12px 16px', borderBottom: i < popular.length - 1 ? '1px solid var(--border)' : 'none', alignItems: 'flex-start' }} className="group">
-                <span style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid var(--border)', fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className="group-hover:border-[#fe522d] group-hover:text-[#fe522d] transition-colors">
+              <Link key={a.id} href={`/clanok/${a.slug}`} style={{ display: 'flex', gap: 12, padding: '12px 16px', borderBottom: i < popular.length - 1 ? '1px solid var(--border)' : 'none', alignItems: 'center' }} className="group">
+                <span style={{ width: 26, height: 26, borderRadius: '50%', border: '2px solid var(--border)', fontSize: 12, fontWeight: 700, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className="group-hover:border-[#fe522d] group-hover:text-[#fe522d] transition-colors">
                   {i + 1}
                 </span>
                 <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-3">
