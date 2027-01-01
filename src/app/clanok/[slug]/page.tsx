@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <div style={{ maxWidth: 800, margin: '0 auto', padding: '24px 20px 80px' }}>
       {cat && (
-        <Link href={`/kategoria/${article.categories?.slug}`} style={{ display: 'inline-block', background: '#fe522d', color: '#fff', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 4, marginBottom: 16, textTransform: 'uppercase' }}>
+        <Link href={`/kategoria/${article.categories?.slug}`} style={{ display: 'inline-block', background: '#fa2f01', color: '#fff', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 4, marginBottom: 16, textTransform: 'uppercase' }}>
           {cat}
         </Link>
       )}
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </p>
 
       {article.excerpt && (
-        <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 24, fontWeight: 500, borderLeft: '3px solid #fe522d', paddingLeft: 16 }}>
+        <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 24, fontWeight: 500, borderLeft: '3px solid #fa2f01', paddingLeft: 16 }}>
           {renderBold(article.excerpt)}
         </p>
       )}
@@ -76,8 +76,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               const isOpinion = heading.toLowerCase().includes('autorský pohľad') || heading.toLowerCase().includes('autorsky pohlad');
               if (isOpinion) {
                 return (
-                  <div key={i} style={{ marginTop: 40, marginBottom: 16, padding: '20px 24px', background: 'var(--bg-tertiary)', borderLeft: '4px solid #fe522d', borderRadius: 6 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: '#fe522d', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Autorský pohľad</span>
+                  <div key={i} style={{ marginTop: 40, marginBottom: 16, padding: '20px 24px', background: 'var(--bg-tertiary)', borderLeft: '4px solid #fa2f01', borderRadius: 6 }}>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: '#fa2f01', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Autorský pohľad</span>
                     <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginTop: 6 }}>{heading.replace(/Autorský pohľad:\s*/i, '').replace(/Autorsky pohlad:\s*/i, '') || heading}</h2>
                   </div>
                 );
@@ -91,14 +91,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 {img[1] && <figcaption style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}>{img[1]}</figcaption>}
               </figure>
             );
-            if (line.startsWith('- ')) return <p key={i} style={{ paddingLeft: 16, marginBottom: 4 }}><span style={{ color: '#fe522d', marginRight: 8 }}>-</span>{renderBold(line.replace('- ', ''))}</p>;
+            if (line.startsWith('- ')) return <p key={i} style={{ paddingLeft: 16, marginBottom: 4 }}><span style={{ color: '#fa2f01', marginRight: 8 }}>-</span>{renderBold(line.replace('- ', ''))}</p>;
             // Glossary table row: "Term    Explanation" (tab separated)
             if (line.includes('\t') && !line.startsWith('#')) {
               const [term, explanation] = line.split('\t').map(s => s.trim());
               if (term && explanation && term !== 'Pojem' && term !== 'Term') {
                 return (
                   <div key={i} style={{ display: 'flex', gap: 16, padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
-                    <span style={{ fontWeight: 700, color: '#fe522d', fontSize: 13, minWidth: 140, flexShrink: 0 }}>{term}</span>
+                    <span style={{ fontWeight: 700, color: '#fa2f01', fontSize: 13, minWidth: 140, flexShrink: 0 }}>{term}</span>
                     <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{explanation}</span>
                   </div>
                 );
@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Related articles */}
       {related && related.length > 0 && (
         <section style={{ marginTop: 48 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #fe522d', paddingBottom: 8, marginBottom: 20 }}>Ďalšie články</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, borderBottom: '2px solid #fa2f01', paddingBottom: 8, marginBottom: 20 }}>Ďalšie články</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }} className="max-sm:grid-cols-1">
             {(related as unknown as Article[]).map(r => (
               <Link key={r.id} href={`/clanok/${r.slug}`} className="group" style={{ display: 'flex', gap: 12 }}>
@@ -131,7 +131,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     <Image src={r.image_url} alt={r.title} fill sizes="100px" style={{ objectFit: 'cover' }} />
                   </div>
                 )}
-                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-3">{r.title}</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fa2f01] transition-colors line-clamp-3">{r.title}</h3>
               </Link>
             ))}
           </div>

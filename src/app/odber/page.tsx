@@ -26,7 +26,7 @@ export default function OdberPage() {
   return (
     <div style={{ maxWidth: 520, margin: '0 auto', padding: '48px 20px 80px', textAlign: 'center' }}>
       <div style={{ fontSize: 48, marginBottom: 16 }}>
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fe522d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ margin: '0 auto' }}>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fa2f01" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ margin: '0 auto' }}>
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
         </svg>
@@ -49,7 +49,7 @@ export default function OdberPage() {
             style={{ flex: 1, maxWidth: 300, padding: '14px 18px', fontSize: 15, border: '1px solid var(--border)', borderRadius: 6, background: 'var(--bg-secondary)', color: 'var(--text-primary)', outline: 'none' }}
           />
           <button type="submit" disabled={status === 'loading'}
-            style={{ padding: '14px 28px', fontSize: 15, fontWeight: 700, color: '#fff', background: '#fe522d', borderRadius: 6, border: 'none', cursor: 'pointer', opacity: status === 'loading' ? 0.7 : 1 }}>
+            style={{ padding: '14px 28px', fontSize: 15, fontWeight: 700, color: '#fff', background: '#fa2f01', borderRadius: 6, border: 'none', cursor: 'pointer', opacity: status === 'loading' ? 0.7 : 1 }}>
             {status === 'loading' ? 'Odosiela sa...' : 'Prihlásiť sa'}
           </button>
         </form>
@@ -66,7 +66,7 @@ export default function OdberPage() {
             'Žiadny spam - iba hodnotný obsah',
           ].map((item, i) => (
             <li key={i} style={{ padding: '6px 0', fontSize: 14, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ color: '#fe522d', fontWeight: 700 }}>-</span>
+              <span style={{ color: '#fa2f01', fontWeight: 700 }}>-</span>
               {item}
             </li>
           ))}

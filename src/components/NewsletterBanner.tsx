@@ -41,7 +41,7 @@ export default function NewsletterBanner() {
                 style={{ width: 220, padding: '12px 18px', fontSize: 14, border: '1px solid rgba(255,255,255,0.2)', borderRadius: 24, background: 'rgba(255,255,255,0.08)', color: '#fff', outline: 'none' }}
               />
               <button type="submit" disabled={status === 'loading'}
-                style={{ padding: '12px 24px', fontSize: 14, fontWeight: 700, color: '#fff', background: '#fe522d', borderRadius: 24, border: 'none', cursor: 'pointer', opacity: status === 'loading' ? 0.7 : 1 }}>
+                style={{ padding: '12px 24px', fontSize: 14, fontWeight: 700, color: '#fff', background: '#fa2f01', borderRadius: 24, border: 'none', cursor: 'pointer', opacity: status === 'loading' ? 0.7 : 1 }}>
                 {status === 'loading' ? 'Odosiela sa...' : 'Odoberaj'}
               </button>
             </form>

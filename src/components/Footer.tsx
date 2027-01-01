@@ -20,7 +20,7 @@ export default function Footer() {
               { slug: 'technologie', name: 'Technológie' },
               { slug: 'priemysel', name: 'Priemysel' },
             ].map(c => (
-              <Link key={c.slug} href={`/kategoria/${c.slug}`} style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', padding: '4px 0' }} className="hover:text-[#fe522d]">
+              <Link key={c.slug} href={`/kategoria/${c.slug}`} style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', padding: '4px 0' }} className="hover:text-[#fa2f01]">
                 {c.name}
               </Link>
             ))}

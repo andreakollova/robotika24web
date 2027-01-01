@@ -40,7 +40,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div style={{ marginTop: 40, paddingTop: 32, borderTop: '2px solid #fe522d' }}>
+    <div style={{ marginTop: 40, paddingTop: 32, borderTop: '2px solid #fa2f01' }}>
       <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 16 }}>Napíšte nám</h3>
       {status === 'success' ? (
         <p style={{ color: '#22c55e', fontSize: 14 }}>{feedback}</p>
@@ -57,7 +57,7 @@ export default function ContactForm() {
             <input type="text" value={captchaAnswer} onChange={e => setCaptchaAnswer(e.target.value)} required
               style={{ width: 60, padding: '8px 12px', fontSize: 14, background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', outline: 'none' }} />
             <button type="submit" disabled={status === 'loading'}
-              style={{ marginLeft: 'auto', padding: '10px 24px', fontSize: 13, fontWeight: 700, color: '#fff', background: '#fe522d', borderRadius: 8, border: 'none', cursor: 'pointer' }}>
+              style={{ marginLeft: 'auto', padding: '10px 24px', fontSize: 13, fontWeight: 700, color: '#fff', background: '#fa2f01', borderRadius: 8, border: 'none', cursor: 'pointer' }}>
               {status === 'loading' ? 'Odosiela sa...' : 'Odoslat'}
             </button>
           </div>

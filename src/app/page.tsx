@@ -39,8 +39,8 @@ function CompactRow({ article }: { article: Article }) {
         </div>
       )}
       <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        {article.categories?.name && <span style={{ fontSize: 10, fontWeight: 700, color: '#fe522d', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{article.categories.name}</span>}
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4, marginTop: 2 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-2">{article.title}</h3>
+        {article.categories?.name && <span style={{ fontSize: 10, fontWeight: 700, color: '#fa2f01', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{article.categories.name}</span>}
+        <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4, marginTop: 2 }} className="group-hover:text-[#fa2f01] transition-colors line-clamp-2">{article.title}</h3>
         <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{timeAgo(article.published_at)}</p>
       </div>
     </Link>
@@ -56,8 +56,8 @@ function MediumCard({ article }: { article: Article }) {
           <Image src={article.image_url} alt={article.title} fill sizes="(max-width:640px) 100vw, 33vw" style={{ objectFit: 'cover' }} className="group-hover:scale-105 transition-transform duration-500" />
         )}
       </div>
-      {article.categories?.name && <span style={{ color: '#fe522d', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{article.categories.name}</span>}
-      <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4, marginTop: 3 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-2">{article.title}</h3>
+      {article.categories?.name && <span style={{ color: '#fa2f01', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{article.categories.name}</span>}
+      <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4, marginTop: 3 }} className="group-hover:text-[#fa2f01] transition-colors line-clamp-2">{article.title}</h3>
       <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 5 }}>{article.author} · {timeAgo(article.published_at)}</p>
     </Link>
   );
@@ -87,7 +87,7 @@ export default async function Home() {
               )}
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 40%, transparent 70%)' }} />
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '24px 28px' }}>
-                {hero.categories?.name && <span style={{ display: 'inline-block', background: '#fe522d', color: '#fff', fontSize: 10, fontWeight: 700, padding: '3px 10px', borderRadius: 3, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{hero.categories.name}</span>}
+                {hero.categories?.name && <span style={{ display: 'inline-block', background: '#fa2f01', color: '#fff', fontSize: 10, fontWeight: 700, padding: '3px 10px', borderRadius: 3, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{hero.categories.name}</span>}
                 <h2 style={{ fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1.25, margin: 0 }}>{hero.title}</h2>
                 {hero.excerpt && <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 10, lineHeight: 1.5 }} className="line-clamp-2">{hero.excerpt}</p>}
                 <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 10 }}>{hero.author} · {timeAgo(hero.published_at)}</p>
@@ -97,7 +97,7 @@ export default async function Home() {
 
           {/* Right: 4 compact articles */}
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ borderBottom: '2px solid #fe522d', marginBottom: 4 }}>
+            <div style={{ borderBottom: '2px solid #fa2f01', marginBottom: 4 }}>
               <span style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', paddingBottom: 8, display: 'block' }}>Aktuálne</span>
             </div>
             {topSide.map(a => <CompactRow key={a.id} article={a} />)}
@@ -117,7 +117,7 @@ export default async function Home() {
       {/* === ZONE 3: Najnovšie + Sidebar === */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32 }} className="lg:grid-cols-[1fr_280px]">
         <div>
-          <div style={{ borderBottom: '2px solid #fe522d', marginBottom: 20 }}>
+          <div style={{ borderBottom: '2px solid #fa2f01', marginBottom: 20 }}>
             <h2 style={{ fontSize: 17, fontWeight: 700, paddingBottom: 8 }}>Najnovšie správy</h2>
           </div>
 
@@ -146,10 +146,10 @@ export default async function Home() {
               </div>
               {popular.map((a, i) => (
                 <Link key={a.id} href={`/clanok/${a.slug}`} style={{ display: 'flex', gap: 10, padding: '10px 14px', borderBottom: i < popular.length - 1 ? '1px solid var(--border)' : 'none', alignItems: 'center' }} className="group">
-                  <span style={{ width: 24, height: 24, borderRadius: '50%', background: i === 0 ? '#fe522d' : 'transparent', border: i === 0 ? 'none' : '2px solid var(--border)', fontSize: 11, fontWeight: 700, color: i === 0 ? '#fff' : 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className={i > 0 ? 'group-hover:border-[#fe522d] group-hover:text-[#fe522d] transition-colors' : ''}>
+                  <span style={{ width: 24, height: 24, borderRadius: '50%', background: i === 0 ? '#fa2f01' : 'transparent', border: i === 0 ? 'none' : '2px solid var(--border)', fontSize: 11, fontWeight: 700, color: i === 0 ? '#fff' : 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} className={i > 0 ? 'group-hover:border-[#fa2f01] group-hover:text-[#fa2f01] transition-colors' : ''}>
                     {i + 1}
                   </span>
-                  <h3 style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fe522d] transition-colors line-clamp-2">
+                  <h3 style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }} className="group-hover:text-[#fa2f01] transition-colors line-clamp-2">
                     {a.title}
                   </h3>
                 </Link>
@@ -160,7 +160,7 @@ export default async function Home() {
             <div style={{ background: 'var(--bg-tertiary)', borderRadius: 6, padding: 20, textAlign: 'center' }}>
               <p style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>Odoberajte novinky</p>
               <p style={{ fontSize: 12, color: 'var(--text-tertiary)', marginBottom: 14 }}>Správy o robotike priamo do schránky.</p>
-              <Link href="/odber" style={{ display: 'block', padding: '10px', fontSize: 13, fontWeight: 700, color: '#fff', background: '#fe522d', borderRadius: 6 }}>
+              <Link href="/odber" style={{ display: 'block', padding: '10px', fontSize: 13, fontWeight: 700, color: '#fff', background: '#fa2f01', borderRadius: 6 }}>
                 Prihlásiť sa na odber
               </Link>
             </div>
